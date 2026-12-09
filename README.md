@@ -13,3 +13,7 @@ Nous allons observer différents indicateurs pour répondre à la question conte
 | Taux de mention moyen (%) | 64,63 | 73,42 |
 | IPS moyen | 117,18 | 123,66 |
 | Valeur ajoutée moyenne | -1,79 | 2,31 |
+
+# Graphiques
+
+Le graphique en nuage de points nous montre que les resultats concernant l'IPS et le taux de mentions dans les lyçées publics sont globalement en retrait par rapport aux lyçées privés. 
