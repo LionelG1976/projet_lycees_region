@@ -109,8 +109,8 @@ plt.show()
 print()
 
 # 2. Taux de mentions moyen par tranche d'IPS et par secteur
-bornes = [0, 110, 125, 140, 200]
-noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
+bornes = [0, 110, 120, 130, 200]
+noms = ["moins de 110", "110 à 120", "120 à 130", "plus de 130"]
 lycees_bretagne["tranche"] = pd.cut(
     lycees_bretagne["ips_voie_gt"], bins=bornes, labels=noms
 )
