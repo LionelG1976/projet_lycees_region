@@ -1,7 +1,8 @@
 # Projet
 En Bretagne, les lycées privés font-ils mieux que les lycées publics ?
 # De quels lycées parle-t-on ?
-On parle des 120 lycées bretons: 63 lyçées public, et 57 lyçées privés sous contrat. Nous ne prendrons pas en compte le lyçée public naval de Brest pour qui le code uai n'est pas présent dans le fichier ips.
+Nous allons réaliser cette étude sur les 120 lycées bretons: 63 lyçées public, et 57 lyçées privés sous contrat. 
+Nous ne prendrons pas en compte le lyçée public naval de Brest pour qui le code uai n'est pas présent dans le fichier ips.
 # Mieux en quoi ?
 Nous allons observer différents indicateurs pour répondre à la question contenue dans le projet : Taux de réussite au bac, taux de mentions ou valeur ajoutée (écart entre le résultat observé et le résultat attendu compte tenu des élèves accueillis)
 
@@ -17,3 +18,8 @@ Nous allons observer différents indicateurs pour répondre à la question conte
 # Graphiques
 
 Le graphique en nuage de points nous montre que les resultats concernant l'IPS et le taux de mentions dans les lyçées publics sont globalement en retrait par rapport aux lyçées privés. 
+Ce que confirme le graphique en batons: On voit que le taux de mentions est plus élevé dans le privé, même si l'écart n'est pas grandement significatif sur les tranches hautes d'IPS.
+L'écart est en revanche plus marqué sur les tranches basses.
+
+# Conclusion
+On peut donc en conclure, au regard des indicateurs évoqués, que les lyçées privés font légerement mieux que les lyçées publics, mais que l'écart entre les 2 secteurs n'est pas profondemment marqué.
