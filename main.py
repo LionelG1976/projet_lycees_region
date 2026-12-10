@@ -37,7 +37,10 @@ lignes_manquantes = resultats_bretagne[mask_manquants]
 print()
 print(
     "Lyçée non pris en compte dans l'étude:",
-    lignes_manquantes[["libelle_uai", "libelle_commune"]],
+    lignes_manquantes[["libelle_uai", "libelle_commune"]].to_string(
+        index=False,
+        header=False,
+    ),
 )
 # Je créé les masques pour déterminer le nombre par type de secteur
 mask_public = lycees_bretagne["secteur"] == "public"
@@ -70,23 +73,59 @@ print(
 )
 print()
 # Graphiques
+# Une couleur par secteur, la même dans les deux graphes
+couleurs = {"public": "tab:blue", "privé sous contrat": "tab:orange"}
 
-plt.scatter(
-    lycees_publiques_bretons["ips_voie_gt"],
-    lycees_publiques_bretons["taux_men_total"],
-    color="red",
-    label="public",
-)
-plt.scatter(
-    lycees_prives_bretons["ips_voie_gt"],
-    lycees_prives_bretons["taux_men_total"],
-    color="blue",
-    label="privé",
-)
+# 1. Nuage de points : une couleur par secteur
+for secteur in ["public", "privé sous contrat"]:
+    groupe = lycees_bretagne[lycees_bretagne["secteur"] == secteur]
+    plt.scatter(
+        groupe["ips_voie_gt"],
+        groupe["taux_men_total"],
+        label=secteur,
+        color=couleurs[secteur],
+    )
+
+# plt.scatter(
+#     lycees_publiques_bretons["ips_voie_gt"],
+#     lycees_publiques_bretons["taux_men_total"],
+#     color="red",
+#     label="public",
+# )
+# plt.scatter(
+#     lycees_prives_bretons["ips_voie_gt"],
+#     lycees_prives_bretons["taux_men_total"],
+#     color="blue",
+#     label="privé",
+# )
 
 plt.legend()
-plt.xlabel("IPS")
-plt.ylabel("Taux de mentions")
+plt.xlabel("IPS de la voie générale et technologique")
+plt.ylabel("Taux de mentions, en %")
 plt.title("IPS et tx de mentions des lyçées bretons")
-plt.savefig("nuage_points.png")
+plt.savefig("figures/nuage_points.png")
+plt.show()
+
+print()
+
+# 2. Taux de mentions moyen par tranche d'IPS et par secteur
+bornes = [0, 110, 125, 140, 200]
+noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
+lycees_bretagne["tranche"] = pd.cut(
+    lycees_bretagne["ips_voie_gt"], bins=bornes, labels=noms
+)
+
+moyennes = lycees_bretagne.groupby(["tranche", "secteur"], observed=False)[
+    "taux_men_total"
+].mean()
+tableau = moyennes.unstack()
+# print(tableau.round(1))
+# print(lycees_bretagne.groupby(["tranche", "secteur"], observed=False).size().unstack())
+
+tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
+plt.xlabel("Tranche d'IPS")
+plt.ylabel("Taux de mentions moyen, en %")
+plt.title("Taux de mentions moyen par tranche d'IPS")
+plt.xticks(rotation=0)
+plt.savefig("figures/tranches-ips.png")
 plt.show()
