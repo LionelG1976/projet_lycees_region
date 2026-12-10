@@ -72,6 +72,10 @@ print(
     "Valeur ajoutée moyenne en lyçées privés bretons:", moyennes["privé sous contrat"]
 )
 print()
+binome = lycees_bretagne[lycees_bretagne["uai"].isin(["0352009U", "0352235P"])]
+print(binome)
+
+print()
 # Graphiques
 # Une couleur par secteur, la même dans les deux graphes
 couleurs = {"public": "tab:blue", "privé sous contrat": "tab:orange"}
